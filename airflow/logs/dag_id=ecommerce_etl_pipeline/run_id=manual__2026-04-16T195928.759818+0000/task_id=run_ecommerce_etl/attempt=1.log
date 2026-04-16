@@ -1,0 +1,35 @@
+[2026-04-16T19:59:30.953+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-16T19:59:30.995+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ecommerce_etl_pipeline.run_ecommerce_etl manual__2026-04-16T19:59:28.759818+00:00 [queued]>
+[2026-04-16T19:59:31.008+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ecommerce_etl_pipeline.run_ecommerce_etl manual__2026-04-16T19:59:28.759818+00:00 [queued]>
+[2026-04-16T19:59:31.009+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-04-16T19:59:31.075+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): run_ecommerce_etl> on 2026-04-16 19:59:28.759818+00:00
+[2026-04-16T19:59:31.087+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'ecommerce_etl_pipeline', 'run_ecommerce_etl', 'manual__2026-04-16T19:59:28.759818+00:00', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/ecommerce_etl_dag.py', '--cfg-path', '/tmp/tmphn3ulas6']
+[2026-04-16T19:59:31.093+0000] {standard_task_runner.py:91} INFO - Job 2: Subtask run_ecommerce_etl
+[2026-04-16T19:59:31.107+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=180) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-16T19:59:31.108+0000] {standard_task_runner.py:63} INFO - Started process 185 to run task
+[2026-04-16T19:59:31.270+0000] {task_command.py:426} INFO - Running <TaskInstance: ecommerce_etl_pipeline.run_ecommerce_etl manual__2026-04-16T19:59:28.759818+00:00 [running]> on host 2829a7fdc490
+[2026-04-16T19:59:31.428+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='hammad' AIRFLOW_CTX_DAG_ID='ecommerce_etl_pipeline' AIRFLOW_CTX_TASK_ID='run_ecommerce_etl' AIRFLOW_CTX_EXECUTION_DATE='2026-04-16T19:59:28.759818+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-16T19:59:28.759818+00:00'
+[2026-04-16T19:59:31.431+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-16T19:59:31.484+0000] {logging_mixin.py:188} INFO - Step 1: Testing DB connection...
+[2026-04-16T19:59:31.589+0000] {logging_mixin.py:188} INFO - Connected to PostgreSQL successfully.
+[2026-04-16T19:59:31.590+0000] {logging_mixin.py:188} INFO - PostgreSQL 18.3 on x86_64-windows, compiled by msvc-19.44.35223, 64-bit
+[2026-04-16T19:59:31.593+0000] {logging_mixin.py:188} INFO - Step 2: Creating tables...
+[2026-04-16T19:59:31.622+0000] {logging_mixin.py:188} INFO - Staging tables created.
+[2026-04-16T19:59:31.643+0000] {logging_mixin.py:188} INFO - Warehouse tables created.
+[2026-04-16T19:59:31.644+0000] {logging_mixin.py:188} INFO - Step 3: Extracting raw CSV data...
+[2026-04-16T19:59:31.645+0000] {logging_mixin.py:188} INFO - Extract step started...
+[2026-04-16T19:59:33.469+0000] {logging_mixin.py:188} INFO - Extract step completed.
+[2026-04-16T19:59:33.470+0000] {logging_mixin.py:188} INFO - Step 4: Transforming data in Python...
+[2026-04-16T19:59:33.539+0000] {logging_mixin.py:188} INFO - Step 5: Loading staging data...
+[2026-04-16T19:59:33.539+0000] {logging_mixin.py:188} INFO - Loading raw data into staging tables...
+[2026-04-16T19:59:59.049+0000] {logging_mixin.py:188} INFO - Staging data loaded.
+[2026-04-16T19:59:59.050+0000] {logging_mixin.py:188} INFO - Step 6: Running SQL transformations...
+[2026-04-16T19:59:59.052+0000] {logging_mixin.py:188} INFO - Running warehouse transformations...
+[2026-04-16T20:00:10.323+0000] {logging_mixin.py:188} INFO - Warehouse transformations completed.
+[2026-04-16T20:00:10.325+0000] {logging_mixin.py:188} INFO - ETL pipeline completed successfully.
+[2026-04-16T20:00:10.347+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-04-16T20:00:10.348+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-16T20:00:10.357+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=ecommerce_etl_pipeline, task_id=run_ecommerce_etl, run_id=manual__2026-04-16T19:59:28.759818+00:00, execution_date=20260416T195928, start_date=20260416T195930, end_date=20260416T200010
+[2026-04-16T20:00:10.412+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-04-16T20:00:10.470+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-04-16T20:00:10.474+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

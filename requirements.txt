@@ -234,3 +234,11 @@ wheel==0.45.1
 widgetsnbextension==4.0.15
 wrapt==1.17.2
 zipp==3.21.0
+pandas
+numpy
+sqlalchemy
+psycopg2-binary
+jupyter
+matplotlib
+openpyxl
+pytest

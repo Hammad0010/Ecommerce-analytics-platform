@@ -1,0 +1,190 @@
+[2026-04-16T19:38:21.043+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-16T19:38:21.158+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ecommerce_etl_pipeline.run_ecommerce_etl scheduled__2026-04-15T02:00:00+00:00 [queued]>
+[2026-04-16T19:38:21.212+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ecommerce_etl_pipeline.run_ecommerce_etl scheduled__2026-04-15T02:00:00+00:00 [queued]>
+[2026-04-16T19:38:21.269+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-04-16T19:38:21.429+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): run_ecommerce_etl> on 2026-04-15 02:00:00+00:00
+[2026-04-16T19:38:21.486+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=262) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-16T19:38:21.467+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'ecommerce_etl_pipeline', 'run_ecommerce_etl', 'scheduled__2026-04-15T02:00:00+00:00', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/ecommerce_etl_dag.py', '--cfg-path', '/tmp/tmp7kwq4_f3']
+[2026-04-16T19:38:21.508+0000] {standard_task_runner.py:63} INFO - Started process 264 to run task
+[2026-04-16T19:38:21.524+0000] {standard_task_runner.py:91} INFO - Job 6: Subtask run_ecommerce_etl
+[2026-04-16T19:38:21.899+0000] {task_command.py:426} INFO - Running <TaskInstance: ecommerce_etl_pipeline.run_ecommerce_etl scheduled__2026-04-15T02:00:00+00:00 [running]> on host 423efc507931
+[2026-04-16T19:38:22.186+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='hammad' AIRFLOW_CTX_DAG_ID='ecommerce_etl_pipeline' AIRFLOW_CTX_TASK_ID='run_ecommerce_etl' AIRFLOW_CTX_EXECUTION_DATE='2026-04-15T02:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-04-15T02:00:00+00:00'
+[2026-04-16T19:38:22.191+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-16T19:38:22.219+0000] {logging_mixin.py:188} INFO - Step 1: Testing DB connection...
+[2026-04-16T19:38:25.259+0000] {logging_mixin.py:188} INFO - Connected to PostgreSQL successfully.
+[2026-04-16T19:38:25.272+0000] {logging_mixin.py:188} INFO - PostgreSQL 18.3 on x86_64-windows, compiled by msvc-19.44.35223, 64-bit
+[2026-04-16T19:38:25.297+0000] {logging_mixin.py:188} INFO - Step 2: Creating tables...
+[2026-04-16T19:38:25.315+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-16T19:38:25.324+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/ecommerce_etl_dag.py", line 32, in run_etl
+    run_pipeline()
+  File "/opt/airflow/project/scripts/main.py", line 93, in run_pipeline
+    create_staging_tables(engine)
+  File "/opt/airflow/project/scripts/main.py", line 41, in create_staging_tables
+    run_sql_file(engine, "sql/create_staging_tables.sql")
+  File "/opt/airflow/project/scripts/main.py", line 30, in run_sql_file
+    sql_text = Path(file_path).read_text(encoding="utf-8")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'sql/create_staging_tables.sql'
+[2026-04-16T19:38:25.597+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=ecommerce_etl_pipeline, task_id=run_ecommerce_etl, run_id=scheduled__2026-04-15T02:00:00+00:00, execution_date=20260415T020000, start_date=20260416T193821, end_date=20260416T193825
+[2026-04-16T19:38:31.234+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 6 for task run_ecommerce_etl ([Errno 2] No such file or directory: 'sql/create_staging_tables.sql'; 264)
+[2026-04-16T19:38:31.295+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-04-16T19:38:31.323+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-04-16T19:38:31.515+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-04-16T19:50:00.166+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-16T19:50:00.194+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ecommerce_etl_pipeline.run_ecommerce_etl scheduled__2026-04-15T02:00:00+00:00 [queued]>
+[2026-04-16T19:50:00.203+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ecommerce_etl_pipeline.run_ecommerce_etl scheduled__2026-04-15T02:00:00+00:00 [queued]>
+[2026-04-16T19:50:00.203+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-04-16T19:50:00.253+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): run_ecommerce_etl> on 2026-04-15 02:00:00+00:00
+[2026-04-16T19:50:00.263+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'ecommerce_etl_pipeline', 'run_ecommerce_etl', 'scheduled__2026-04-15T02:00:00+00:00', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/ecommerce_etl_dag.py', '--cfg-path', '/tmp/tmp2dg_p8r2']
+[2026-04-16T19:50:00.266+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=174) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-16T19:50:00.267+0000] {standard_task_runner.py:91} INFO - Job 2: Subtask run_ecommerce_etl
+[2026-04-16T19:50:00.268+0000] {standard_task_runner.py:63} INFO - Started process 178 to run task
+[2026-04-16T19:50:00.388+0000] {task_command.py:426} INFO - Running <TaskInstance: ecommerce_etl_pipeline.run_ecommerce_etl scheduled__2026-04-15T02:00:00+00:00 [running]> on host 850f74d6074b
+[2026-04-16T19:50:00.474+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='hammad' AIRFLOW_CTX_DAG_ID='ecommerce_etl_pipeline' AIRFLOW_CTX_TASK_ID='run_ecommerce_etl' AIRFLOW_CTX_EXECUTION_DATE='2026-04-15T02:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-04-15T02:00:00+00:00'
+[2026-04-16T19:50:00.476+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-16T19:50:00.512+0000] {logging_mixin.py:188} INFO - Step 1: Testing DB connection...
+[2026-04-16T19:50:00.575+0000] {logging_mixin.py:188} INFO - Connected to PostgreSQL successfully.
+[2026-04-16T19:50:00.576+0000] {logging_mixin.py:188} INFO - PostgreSQL 18.3 on x86_64-windows, compiled by msvc-19.44.35223, 64-bit
+[2026-04-16T19:50:00.578+0000] {logging_mixin.py:188} INFO - Step 2: Creating tables...
+[2026-04-16T19:50:00.611+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-16T19:50:00.612+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/ecommerce_etl_dag.py", line 32, in run_etl
+    run_pipeline()
+  File "/opt/airflow/project/scripts/main.py", line 98, in run_pipeline
+    create_staging_tables(engine)
+  File "/opt/airflow/project/scripts/main.py", line 45, in create_staging_tables
+    run_sql_file(engine, SQL_DIR / "create_staging_tables.sql")
+  File "/opt/airflow/project/scripts/main.py", line 41, in run_sql_file
+    connection.commit()
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'Connection' object has no attribute 'commit'
+[2026-04-16T19:50:00.836+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=ecommerce_etl_pipeline, task_id=run_ecommerce_etl, run_id=scheduled__2026-04-15T02:00:00+00:00, execution_date=20260415T020000, start_date=20260416T195000, end_date=20260416T195000
+[2026-04-16T19:50:00.866+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 2 for task run_ecommerce_etl ('Connection' object has no attribute 'commit'; 178)
+[2026-04-16T19:50:00.889+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-04-16T19:50:00.909+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-04-16T19:50:00.912+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-04-16T19:57:13.116+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-16T19:57:13.175+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ecommerce_etl_pipeline.run_ecommerce_etl scheduled__2026-04-15T02:00:00+00:00 [queued]>
+[2026-04-16T19:57:13.197+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ecommerce_etl_pipeline.run_ecommerce_etl scheduled__2026-04-15T02:00:00+00:00 [queued]>
+[2026-04-16T19:57:13.199+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-04-16T19:57:13.278+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): run_ecommerce_etl> on 2026-04-15 02:00:00+00:00
+[2026-04-16T19:57:13.302+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=180) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-16T19:57:13.300+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'ecommerce_etl_pipeline', 'run_ecommerce_etl', 'scheduled__2026-04-15T02:00:00+00:00', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/ecommerce_etl_dag.py', '--cfg-path', '/tmp/tmpz19gzzsa']
+[2026-04-16T19:57:13.305+0000] {standard_task_runner.py:63} INFO - Started process 184 to run task
+[2026-04-16T19:57:13.306+0000] {standard_task_runner.py:91} INFO - Job 2: Subtask run_ecommerce_etl
+[2026-04-16T19:57:13.476+0000] {task_command.py:426} INFO - Running <TaskInstance: ecommerce_etl_pipeline.run_ecommerce_etl scheduled__2026-04-15T02:00:00+00:00 [running]> on host 878ea025dc58
+[2026-04-16T19:57:13.633+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='hammad' AIRFLOW_CTX_DAG_ID='ecommerce_etl_pipeline' AIRFLOW_CTX_TASK_ID='run_ecommerce_etl' AIRFLOW_CTX_EXECUTION_DATE='2026-04-15T02:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-04-15T02:00:00+00:00'
+[2026-04-16T19:57:13.637+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-16T19:57:13.674+0000] {logging_mixin.py:188} INFO - Step 1: Testing DB connection...
+[2026-04-16T19:57:13.793+0000] {logging_mixin.py:188} INFO - Connected to PostgreSQL successfully.
+[2026-04-16T19:57:13.795+0000] {logging_mixin.py:188} INFO - PostgreSQL 18.3 on x86_64-windows, compiled by msvc-19.44.35223, 64-bit
+[2026-04-16T19:57:13.799+0000] {logging_mixin.py:188} INFO - Step 2: Creating tables...
+[2026-04-16T19:57:13.833+0000] {logging_mixin.py:188} INFO - Staging tables created.
+[2026-04-16T19:57:13.861+0000] {logging_mixin.py:188} INFO - Warehouse tables created.
+[2026-04-16T19:57:13.862+0000] {logging_mixin.py:188} INFO - Step 3: Extracting raw CSV data...
+[2026-04-16T19:57:13.863+0000] {logging_mixin.py:188} INFO - Extract step started...
+[2026-04-16T19:57:16.649+0000] {logging_mixin.py:188} INFO - Extract step completed.
+[2026-04-16T19:57:16.651+0000] {logging_mixin.py:188} INFO - Step 4: Transforming data in Python...
+[2026-04-16T19:57:16.652+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-16T19:57:16.653+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/ecommerce_etl_dag.py", line 32, in run_etl
+    run_pipeline()
+  File "/opt/airflow/project/scripts/main.py", line 104, in run_pipeline
+    transformed_data = transform_data(raw_data)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: transform_data() takes 0 positional arguments but 1 was given
+[2026-04-16T19:57:16.681+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=ecommerce_etl_pipeline, task_id=run_ecommerce_etl, run_id=scheduled__2026-04-15T02:00:00+00:00, execution_date=20260415T020000, start_date=20260416T195713, end_date=20260416T195716
+[2026-04-16T19:57:16.693+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 2 for task run_ecommerce_etl (transform_data() takes 0 positional arguments but 1 was given; 184)
+[2026-04-16T19:57:16.741+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-04-16T19:57:16.760+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-04-16T19:57:16.763+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-04-16T19:59:30.953+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-16T19:59:30.995+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ecommerce_etl_pipeline.run_ecommerce_etl scheduled__2026-04-15T02:00:00+00:00 [queued]>
+[2026-04-16T19:59:31.008+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ecommerce_etl_pipeline.run_ecommerce_etl scheduled__2026-04-15T02:00:00+00:00 [queued]>
+[2026-04-16T19:59:31.009+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-04-16T19:59:31.072+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): run_ecommerce_etl> on 2026-04-15 02:00:00+00:00
+[2026-04-16T19:59:31.084+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'ecommerce_etl_pipeline', 'run_ecommerce_etl', 'scheduled__2026-04-15T02:00:00+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/ecommerce_etl_dag.py', '--cfg-path', '/tmp/tmpf7pzvfvt']
+[2026-04-16T19:59:31.090+0000] {standard_task_runner.py:91} INFO - Job 3: Subtask run_ecommerce_etl
+[2026-04-16T19:59:31.102+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=181) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-04-16T19:59:31.103+0000] {standard_task_runner.py:63} INFO - Started process 184 to run task
+[2026-04-16T19:59:31.280+0000] {task_command.py:426} INFO - Running <TaskInstance: ecommerce_etl_pipeline.run_ecommerce_etl scheduled__2026-04-15T02:00:00+00:00 [running]> on host 2829a7fdc490
+[2026-04-16T19:59:31.444+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='hammad' AIRFLOW_CTX_DAG_ID='ecommerce_etl_pipeline' AIRFLOW_CTX_TASK_ID='run_ecommerce_etl' AIRFLOW_CTX_EXECUTION_DATE='2026-04-15T02:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-04-15T02:00:00+00:00'
+[2026-04-16T19:59:31.448+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-16T19:59:31.481+0000] {logging_mixin.py:188} INFO - Step 1: Testing DB connection...
+[2026-04-16T19:59:31.589+0000] {logging_mixin.py:188} INFO - Connected to PostgreSQL successfully.
+[2026-04-16T19:59:31.590+0000] {logging_mixin.py:188} INFO - PostgreSQL 18.3 on x86_64-windows, compiled by msvc-19.44.35223, 64-bit
+[2026-04-16T19:59:31.594+0000] {logging_mixin.py:188} INFO - Step 2: Creating tables...
+[2026-04-16T19:59:31.621+0000] {logging_mixin.py:188} INFO - Staging tables created.
+[2026-04-16T19:59:31.643+0000] {logging_mixin.py:188} INFO - Warehouse tables created.
+[2026-04-16T19:59:31.644+0000] {logging_mixin.py:188} INFO - Step 3: Extracting raw CSV data...
+[2026-04-16T19:59:31.645+0000] {logging_mixin.py:188} INFO - Extract step started...
+[2026-04-16T19:59:33.466+0000] {logging_mixin.py:188} INFO - Extract step completed.
+[2026-04-16T19:59:33.466+0000] {logging_mixin.py:188} INFO - Step 4: Transforming data in Python...
+[2026-04-16T19:59:33.539+0000] {logging_mixin.py:188} INFO - Step 5: Loading staging data...
+[2026-04-16T19:59:33.539+0000] {logging_mixin.py:188} INFO - Loading raw data into staging tables...
+[2026-04-16T20:00:04.687+0000] {logging_mixin.py:188} INFO - Staging data loaded.
+[2026-04-16T20:00:04.688+0000] {logging_mixin.py:188} INFO - Step 6: Running SQL transformations...
+[2026-04-16T20:00:04.689+0000] {logging_mixin.py:188} INFO - Running warehouse transformations...
+[2026-04-16T20:00:20.064+0000] {logging_mixin.py:188} INFO - Warehouse transformations completed.
+[2026-04-16T20:00:20.065+0000] {logging_mixin.py:188} INFO - ETL pipeline completed successfully.
+[2026-04-16T20:00:20.085+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-04-16T20:00:20.086+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-16T20:00:20.095+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=ecommerce_etl_pipeline, task_id=run_ecommerce_etl, run_id=scheduled__2026-04-15T02:00:00+00:00, execution_date=20260415T020000, start_date=20260416T195930, end_date=20260416T200020
+[2026-04-16T20:00:20.125+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-04-16T20:00:20.140+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-04-16T20:00:20.163+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
